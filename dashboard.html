@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — JUSTICE AI{% endblock %}
+{% block head %}
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/3.6.2/maplibre-gl.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/3.6.2/maplibre-gl.min.js"></script>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+
+  <header class="topbar">
+    <a href="{{ url_for('main.landing') }}" class="brand"><span class="brand-mark">JA</span> JUSTICE AI</a>
+    <div class="topbar-actions">
+      <button id="btn-download-pdf" class="btn btn-ghost">⬇ Download PDF</button>
+      <button id="btn-email" class="btn btn-ghost">✉ Email Report</button>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <!-- Upload / Text panel -->
+    <section class="panel panel-upload">
+      <h2>1. FIR Source</h2>
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <p><strong>Click to upload</strong> or drag an FIR image here</p>
+        <span class="dropzone-hint">PNG, JPG, WEBP — noisy scans OK</span>
+      </div>
+      <div id="upload-status" class="status-line"></div>
+
+      <label class="field-label" for="fir-text">Extracted / Edited Text</label>
+      <textarea id="fir-text" rows="14" placeholder="OCR + AI-cleaned FIR text will appear here after upload…">{{ case.fir_text if case else '' }}</textarea>
+      <button id="btn-rescan" class="btn btn-primary">↻ Rescan & Regenerate Insights</button>
+    </section>
+
+    <!-- Insights panel -->
+    <section class="panel panel-insights">
+      <h2>2. Investigation Insights</h2>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="questions">Questions</button>
+        <button class="tab-btn" data-tab="profiles">Profiles</button>
+        <button class="tab-btn" data-tab="roadmap">Roadmap</button>
+        <button class="tab-btn" data-tab="map">Map</button>
+      </div>
+
+      <div id="tab-questions" class="tab-panel active">
+        <div id="questions-list" class="card-list"></div>
+      </div>
+
+      <div id="tab-profiles" class="tab-panel">
+        <div id="profiles-list" class="card-list"></div>
+      </div>
+
+      <div id="tab-roadmap" class="tab-panel">
+        <div id="roadmap-list" class="roadmap-list"></div>
+      </div>
+
+      <div id="tab-map" class="tab-panel">
+        <div id="map" class="map-container"></div>
+      </div>
+    </section>
+
+    <!-- Chat panel -->
+    <section class="panel panel-chat">
+      <h2>3. Case Advisor</h2>
+      <div id="chat-log" class="chat-log">
+        <div class="chat-msg advisor">Upload an FIR, then ask me anything about it — inconsistencies, next steps, or clarifying questions.</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Ask about this case…" />
+        <button id="btn-chat-send" class="btn btn-primary">Send</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  window.__CASE__ = {{ case | tojson if case else 'null' }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

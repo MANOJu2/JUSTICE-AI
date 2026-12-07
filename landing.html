@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}JUSTICE AI — FIR Analysis & Investigation Support{% endblock %}
+{% block content %}
+<main class="landing">
+  <div class="landing-glow"></div>
+  <nav class="landing-nav">
+    <div class="brand"><span class="brand-mark">JA</span> JUSTICE AI</div>
+  </nav>
+
+  <section class="hero">
+    <span class="pill">AI-assisted FIR analysis · hackathon build</span>
+    <h1>Turn a scanned FIR into an<br />investigation-ready dashboard.</h1>
+    <p class="hero-sub">
+      Upload an FIR image. JUSTICE AI runs OCR cleanup, extracts entities and
+      locations, drafts investigative questions, and builds a chronological
+      roadmap — all editable before you export a report.
+    </p>
+    <a class="cta" href="{{ url_for('main.dashboard') }}">Open Dashboard →</a>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🔎</div>
+      <h3>Robust OCR pipeline</h3>
+      <p>Upscale, denoise, CLAHE and adaptive thresholding handle noisy scans and phone photos.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <h3>AI cleanup & fallback</h3>
+      <p>Gemini-first text cleanup with automatic OpenAI fallback when Gemini is unavailable.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗺️</div>
+      <h3>Location mapping</h3>
+      <p>Detected places are geocoded and plotted on an interactive MapLibre map.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧾</div>
+      <h3>Shareable PDF report</h3>
+      <p>Export or email a concise, structured report of the full analysis.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}
